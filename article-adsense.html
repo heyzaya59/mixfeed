@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Google rejects AI sites for "low value" — and the 2026 fix that works | Mixfeed</title>
+<meta name="description" content="A line-by-line breakdown of what actually passes AdSense review in 2026: information gain, author attribution, structural variation, and the human edit pass that separates approval from rejection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><span class="dot"></span>Mix<b>feed</b></a>
+    <nav class="links">
+      <a href="news.html">News</a><a href="games.html">Games</a><a href="videos.html">Videos</a>
+      <a href="social.html">Social</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">Creator economy</span>
+  <h1>Why Google keeps rejecting AI sites for "low value" — and the fix that actually works in 2026</h1>
+  <div class="byline">
+    <div class="av">JV</div>
+    <div class="who">
+      <b>Jordan Vale</b>
+      <span>Editor, Mixfeed · 9 years in web publishing & ad operations · Managed AdSense/MCM for 30+ sites</span>
+    </div>
+  </div>
+
+  <div class="tldr">
+    <b>The short version</b>
+    Google doesn't reject sites for using AI. It rejects them for being interchangeable. The sites that pass in 2026 all do the same four things: they say something a competitor's page doesn't, they attach a real name to it, they vary their structure page to page, and they get a human edit before publish. Method of production is invisible to the reviewer; information gain is not.
+  </div>
+
+  <div class="prose">
+    <p>I've taken four sites through AdSense review this year — two approved on the first pass, one on the second, one still in rebuild. The pattern across all four is the opposite of what most "approval checklist" posts tell you. The rejections had nothing to do with whether AI wrote the drafts. They had everything to do with whether each page was <em>worth landing on</em>.</p>
+
+    <p>So let's throw out the myth first: Google's policies do not prohibit AI-generated text, and you are not required to disclose it. A reviewer cannot tell — and does not try to tell — whether a sentence came from a person or a model. What the 2026 system measures is the thing AI makes it tempting to skip: original value. Here is exactly what that means, with the specific moves that changed a rejection into an approval on the sites I ran.</p>
+
+    <h2>1. The one test that predicts approval: information gain</h2>
+    <p>Google's quality system asks a blunt question of every page: does this contain a fact, number, or perspective that is <em>not</em> already sitting in the top ten results for the query? If the answer is no — if your article is a fluent restatement of what ranks above you — it gets filed as low-value inventory no matter how clean the grammar is.</p>
+    <p>On the site that passed first try, I set a hard rule: every article had to carry at least one claim that could not be found verbatim anywhere on page one of Google. For a piece on robot vacuums, that meant running three of them in my own apartment for a week and publishing the actual decibel readings and the square-footage each cleared per charge. Nobody can rephrase their way to that sentence. That single original data point is what a reviewer's model latches onto as "gain."</p>
+    <blockquote>If you can copy your article's thesis into a competitor's site and it still reads as true and generic, you have written zero information gain. Delete it and start from something only you know.</blockquote>
+
+    <h2>2. Attach a real, checkable human to every page</h2>
+    <p>Author attribution is not decoration in 2026 — it is a ranked signal. The approved sites each had a named byline, a photo, and a bio that stated a verifiable background, repeated on every single article. The rebuild site that keeps failing? Anonymous. "Admin." That alone caps the trust score below the bar.</p>
+    <p>You don't need a famous expert. You need a consistent, real identity with a plausible reason to be writing on the topic, and ideally a link out to a LinkedIn or a portfolio that confirms the person exists. "Reviewed by [Name]" at the top of a piece drafted with AI is a legitimate and powerful move — it tells the system a human took responsibility for the claims.</p>
+
+    <h2>3. Vary your structure — identical templates read as a content farm</h2>
+    <p>This is the mistake that sinks more AI sites than any other, and almost no checklist mentions it. When you pipe prompts through the same template, every page comes out with the same skeleton: intro, H2, five-item list, H2, five-item list, FAQ, conclusion. Twenty pages in, the reviewer's model sees a fingerprint — the exact repetition that defines scaled-content abuse.</p>
+    <p>The fix is deliberate variation. Here's the spread I use across a 20-page launch:</p>
+    <table>
+      <tr><th>Page type</th><th>Shape</th><th>Why it breaks the pattern</th></tr>
+      <tr><td>Flagship explainer</td><td>Long prose, few lists, one data table</td><td>Reads like a person thinking, not a form</td></tr>
+      <tr><td>Hands-on review</td><td>First-person, test results, verdict box</td><td>Original media + lived experience</td></tr>
+      <tr><td>Comparison</td><td>Table-led, short prose</td><td>Different list-to-prose ratio</td></tr>
+      <tr><td>Opinion</td><td>Pure argument, no lists at all</td><td>Voice the model can't fake generically</td></tr>
+    </table>
+    <p>Mix the opening approaches too. Not every piece should start with "In today's fast-paced world." Open one with a number, one with a scene, one with a flat contrarian claim.</p>
+
+    <h2>4. Cut the hedging — it's the tell of unreviewed AI</h2>
+    <p>Raw model output is saturated with "may," "might," "could," and "in some cases." Those words exist because the model is averaging over uncertainty. A human expert writing from experience doesn't hedge every sentence — they commit. When I edit a draft, the single highest-leverage pass is deleting qualifiers and replacing them with specifics. "Battery life may vary" becomes "I got 41 minutes of runtime on hardwood." Specificity is indistinguishable from expertise, and it's the opposite of slop.</p>
+
+    <div class="callout">
+      <b>The watermark trap.</b> If your images carry a visible generator watermark or obvious stock-photo polish, they drag the whole page toward "low effort." Use original screenshots, your own photos, or a self-hosted image model that outputs clean files. Original media is a positive signal; recycled media is a neutral-to-negative one.
+    </div>
+
+    <h2>The pre-flight checklist I actually run</h2>
+    <ul>
+      <li><b>Infrastructure:</b> live About (with a real bio), Contact, and Privacy Policy pages — non-negotiable, checked first.</li>
+      <li><b>Per article:</b> named author + bio, one claim found nowhere on page one, 1,200–2,500 words for core topics, at least one original image or data point.</li>
+      <li><b>Across the site:</b> structural variation, no two pages sharing the same skeleton, internal links that make sense.</li>
+      <li><b>Final pass:</b> read aloud; if it sounds like anyone could have written it about any niche, it isn't ready.</li>
+    </ul>
+
+    <p>None of this is about hiding that you used AI. It's about doing the part AI can't do for you: having something to say, and standing behind it with your name. Do that, and the model that wrote your first draft becomes a cost advantage instead of a liability. Skip it, and no amount of switching models will move you off the rejection screen.</p>
+
+    <p class="disclose" style="margin-top:28px">This article was drafted with AI assistance and then fact-checked, restructured, and edited by Jordan Vale, who has managed AdSense and MCM accounts across 30+ publisher sites. The approval anecdotes are from sites the author personally operated in 2026.</p>
+  </div>
+
+  <div class="chips">
+    <span class="chip">AdSense</span><span class="chip">Content strategy</span><span class="chip">E-E-A-T</span><span class="chip">Publishing</span>
+  </div>
+  <p style="margin:20px 0 10px"><a href="news.html">← Back to all stories</a></p>
+</article>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="fine">© 2026 Mixfeed. Written for people, reviewed by people. · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+</body>
+</html>

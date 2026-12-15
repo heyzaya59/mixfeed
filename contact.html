@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Mixfeed</title>
+<meta name="description" content="Get in touch with the Mixfeed team — story tips, corrections, game ideas, and feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><span class="dot"></span>Mix<b>feed</b></a>
+    <nav class="links">
+      <a href="news.html">News</a><a href="games.html">Games</a><a href="videos.html">Videos</a>
+      <a href="social.html">Social</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <span class="kicker">Contact</span>
+  <h1>Get in touch</h1>
+  <div class="prose">
+    <p>Story tips, corrections, game ideas, or something for the social wall — we read everything and reply to real messages.</p>
+
+    <p><b>Email:</b> <a href="mailto:hello@mixfeed.site">hello@mixfeed.site</a><br>
+    <b>Corrections:</b> <a href="mailto:hello@mixfeed.site?subject=Correction">hello@mixfeed.site</a> (subject: Correction)</p>
+
+    <form onsubmit="event.preventDefault();document.getElementById('cf-ok').style.display='block';this.reset();" style="margin-top:20px">
+      <div style="display:grid;gap:14px;max-width:520px">
+        <input required placeholder="Your name" style="padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit">
+        <input required type="email" placeholder="Your email" style="padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit">
+        <textarea required rows="5" placeholder="Your message" style="padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;resize:vertical"></textarea>
+        <button class="btn" type="submit" style="justify-self:start;border:0;cursor:pointer">Send message</button>
+        <p id="cf-ok" style="display:none;color:var(--accent);font-weight:600">Thanks — your message is on its way. We'll be in touch.</p>
+      </div>
+    </form>
+
+    <div class="callout" style="margin-top:28px">Prefer social? We're <b>@mixfeed</b> on the usual platforms. The fastest way to reach a human is email.</div>
+  </div>
+</article>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="fine">© 2026 Mixfeed. Written for people, reviewed by people. · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+</body>
+</html>
