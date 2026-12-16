@@ -8,7 +8,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The social wall | Mixfeed</title>
+<title>Community: challenges, polls and ask the editors | Mixfeed</title>
 <meta name="description" content="What the Mixfeed community is sharing, playing, and arguing about this week. Join in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,38 +29,49 @@
 <section class="hero">
   <div class="wrap">
     <span class="kicker">Community</span>
-    <h1>The social wall.</h1>
-    <p>The best of what readers are sharing, playing, and pushing back on. Real people, real reactions — the opposite of a bot feed.</p>
+    <h1>Your turn.</h1>
+    <p>Challenges, quick polls and an open line to the people who run Mixfeed. Reader submissions we feature appear here, with your permission and your name.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="chips">
-      <span class="chip"># highscores</span><span class="chip"># hot-takes</span><span class="chip"># reader-tips</span><span class="chip"># ask-the-editor</span>
-    </div>
+    <div class="section-head"><div><h2>This week's challenges</h2><p class="sub">Beat one, screenshot it, send it in.</p></div></div>
     <div class="grid g3">
-      <div class="card"><div class="body"><span class="tag">High score 🏀</span><p>"42-point run on Crossover during one train ride. New personal best. Someone beat it, I dare you."</p><div class="meta">— Dana R. · 2h</div></div></div>
-      <div class="card"><div class="body"><span class="tag">Reader tip</span><p>"The AdSense piece's 'information gain' rule fixed my site. Added one original test per page, approved on resubmit."</p><div class="meta">— Marcus T. · 5h</div></div></div>
-      <div class="card"><div class="body"><span class="tag">Hot take</span><p>"AI labels are theater. Attribution is the only thing that matters. The slop article nailed it."</p><div class="meta">— Lena K. · 7h</div></div></div>
-      <div class="card"><div class="body"><span class="tag">Parent win</span><p>"Space Typer is the only 'educational' thing my 7-year-old asks to do. Went from hunt-and-peck to home row in a week."</p><div class="meta">— Sam P. · 1d</div></div></div>
-      <div class="card"><div class="body"><span class="tag">Ask the editor</span><p>"Can you review the cheapest self-host image model next? Tired of watermarks." — <i>On the list. — JV</i></p><div class="meta">— Omar H. · 1d</div></div></div>
-      <div class="card"><div class="body"><span class="tag">High score 🥕</span><p>"Veggie Garden is secretly my coffee-break math warm-up. Level 9 is brutal."</p><div class="meta">— Bea L. · 2d</div></div></div>
+      <a class="card" href="/play/doubleup/"><div class="thumb img"><img src="img/game-doubleup-sm.jpg" alt="" loading="lazy" width="600" height="338"></div><div class="body"><span class="tag">Doubleup</span><h3>Make the 512 tile</h3><p>Harder than it sounds: keep your biggest tile pinned in one corner and never swipe away from it.</p></div></a>
+      <a class="card" href="/play/sudoku/"><div class="thumb img"><img src="img/game-sudoku-sm.jpg" alt="" loading="lazy" width="600" height="338"></div><div class="body"><span class="tag">Sudoku</span><h3>Finish a Hard grid with zero mistakes</h3><p>No guessing allowed. Pencil marks are fair game.</p></div></a>
+      <a class="card" href="/play/skyhop/"><div class="thumb img"><img src="img/game-skyhop-sm.jpg" alt="" loading="lazy" width="600" height="338"></div><div class="body"><span class="tag">Skyhop</span><h3>Clear 25 gaps in one run</h3><p>Short taps beat long ones. Watch the next gap, not your bird.</p></div></a>
     </div>
-
-    <div class="cta" style="margin-top:36px">
-      <h2>Want on the wall?</h2>
-      <p>Share a high score, a hot take, or a question. The best ones get featured here — with your name on them, because that's the whole point.</p>
-      <a class="btn" href="contact.html">Share something</a>
-    </div>
-
-    <p class="disclose">The social wall showcases reader submissions and community reactions. Featured posts are selected and lightly edited by the Mixfeed team. Want yours removed? <a href="contact.html">Contact us.</a></p>
   </div>
 </section>
 
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Quick polls</h2><p class="sub">One tap. Your answer is saved on this device only.</p></div></div>
+    <div class="grid g3" id="polls"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Ask the editors</h2>
+      <p>Something you want explained? A game idea? A mistake we made? Send it in. Good questions become articles, and featured submissions go on this page with your name, only if you say yes.</p>
+      <a class="btn" href="contact.html">Send something</a>
+    </div>
+  </div>
+</section>
+
+<style>.poll button{display:block;width:100%;margin:8px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:inherit;font:inherit;text-align:left;cursor:pointer}.poll button.on{border-color:#a78bfa;background:rgba(167,139,250,.18)}.poll .thx{margin-top:10px;color:var(--muted);font-size:14px;min-height:20px}</style>
+<script>
+(function(){var P=[["What should we explain next?",["How streaming services pick prices","How app stores review apps","How weather apps get the forecast","How spam filters work"]],["Best game for a 5-minute break?",["Doubleup","Gem Cascade","Solitaire","Neon Serpent"]],["How do you mostly read Mixfeed?",["Phone","Laptop or desktop","Tablet","Feed reader"]]];
+var root=document.getElementById('polls');P.forEach(function(p,i){var k='mf_poll_'+i,c=document.createElement('div');c.className='card poll';var b=document.createElement('div');b.className='body';b.innerHTML='<span class="tag">Poll</span><h3></h3>';b.querySelector('h3').textContent=p[0];var t=document.createElement('div');t.className='thx';
+p[1].forEach(function(o,j){var x=document.createElement('button');x.textContent=o;if(localStorage.getItem(k)==String(j))x.classList.add('on');x.onclick=function(){localStorage.setItem(k,j);b.querySelectorAll('button').forEach(function(y){y.classList.remove('on')});x.classList.add('on');t.textContent='Thanks, noted. Want to say more? Use Ask the editors below.'};b.appendChild(x)});b.appendChild(t);c.appendChild(b);root.appendChild(c)})})();
+</script>
+
 <footer class="site-foot">
   <div class="wrap">
-    <div class="fine">© 2026 Mixfeed. Written for people, reviewed by people. · <a href="about.html">About</a> · <a href="topics.html">Topics</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="corrections-policy.html">Corrections</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookies</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="feed.xml">RSS</a></div>
+    <div class="fine">© 2026 Mixfeed. Written for people. · <a href="about.html">About</a> · <a href="topics.html">Topics</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="corrections-policy.html">Corrections</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookies</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="feed.xml">RSS</a></div>
   </div>
 </footer>
 </body>
