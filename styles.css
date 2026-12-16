@@ -113,3 +113,9 @@ img{max-width:100%;display:block}
 .disclose{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:18px 0}
 .thumb.img{padding:0;background:#1a1033;overflow:hidden}.thumb.img img{display:block;width:100%;height:100%;object-fit:cover}
 .article .hero{margin:22px 0 26px}.article .hero img{display:block;width:100%;height:auto;border-radius:14px}.article .hero figcaption{font-size:12px;color:#777;margin-top:6px}
+.gamecover{position:relative;display:block;overflow:hidden;background:#1a1033}
+.gamecover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gamecover:hover img{transform:scale(1.04)}
+.gamecover .playbtn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#2a1260;font-weight:700;font-size:15px;padding:11px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+.gamecover:hover .playbtn{background:#ffd84d}
+.site-foot .fine a{display:inline;padding:0;font-size:13px;color:var(--muted)}.site-foot .fine a:hover{color:var(--ink)}
