@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sudoku — free online puzzles, 4 levels | Mixfeed</title>
+<meta name="description" content="Play free Sudoku online with fresh, unique-solution puzzles in Easy, Medium, Hard and Expert. Pencil notes, hints, undo, mistake checking and auto-save. Works great on phones.">
+<link rel="canonical" href="https://my-internet.co/play/sudoku/">
+<meta name="theme-color" content="#140b2e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2933500308486888" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg1:#140b2e;--bg2:#1f1147;--violet:#7c3aed;--magenta:#db2777;--teal:#14b8a6;--yellow:#facc15;
+  --ink:#f4f1ff;--muted:#a99fd0;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);
+  --red:#fb7185;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);background:radial-gradient(1200px 600px at 50% -10%,#2b1766 0%,transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+.app{max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px}
+.back{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.back:hover{color:var(--ink)}
+h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.iconbtn{width:36px;height:36px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:16px;display:grid;place-items:center}
+.levels{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+.levels button{flex:1;padding:7px 4px;border-radius:10px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.levels button.on{background:linear-gradient(135deg,var(--violet),var(--magenta));color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.45)}
+.stats{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:0 4px}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stats .mist b.hot{color:var(--red)}
+.boardwrap{display:flex;justify-content:center;align-items:center;flex:0 0 auto;position:relative}
+.board{--bs:min(94vw,calc(100dvh - 345px),480px);width:var(--bs);height:var(--bs);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:3px;background:rgba(167,139,250,.55);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);touch-action:manipulation}
+.box{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);overflow:hidden}
+.box:nth-child(1){border-top-left-radius:11px}.box:nth-child(3){border-top-right-radius:11px}.box:nth-child(7){border-bottom-left-radius:11px}.box:nth-child(9){border-bottom-right-radius:11px}
+.cell{background:#1d1240;display:grid;place-items:center;font-size:calc(var(--bs) / 9 * .56);font-weight:600;color:var(--teal);position:relative;cursor:pointer;transition:background .12s;font-variant-numeric:tabular-nums}
+.cell.given{color:#efeaff;font-weight:700}
+.cell.hint{color:var(--yellow)}
+.cell.peer{background:#2a1a5a}
+.cell.same{background:#4a1d5e}
+.cell.sel{background:#5b2bc4;box-shadow:inset 0 0 0 2px #c4b5fd}
+.cell.wrong{color:var(--red)}
+.cell.wrong.sel{color:#ffd1d9}
+.cell.pop{animation:pop .25s ease}
+.cell.flash{animation:flash .6s ease}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes flash{0%{background:var(--teal)}100%{}}
+.notes{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);font-size:calc(var(--bs) / 9 * .24);font-weight:600;color:var(--muted);line-height:1}
+.notes span{display:grid;place-items:center}
+.notes span.hl{color:#fff;background:rgba(219,39,119,.55);border-radius:4px}
+.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.act{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;font-size:11px;font-weight:600;color:var(--muted);background:var(--panel);border:1px solid var(--line);position:relative}
+.act .ic{font-size:18px;line-height:1.1}
+.act.on{color:#fff;background:linear-gradient(135deg,rgba(124,58,237,.7),rgba(219,39,119,.6));border-color:transparent}
+.act .badge{position:absolute;top:3px;right:8px;font-size:10px;background:var(--yellow);color:#1f1147;border-radius:999px;padding:0 5px;font-weight:800}
+.pad{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.num{height:clamp(46px,7.2dvh,58px);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid var(--line);font-size:clamp(20px,5.6vw,26px);font-weight:700;color:#efeaff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .08s}
+.num:active{transform:scale(.93)}
+.num small{font-size:10px;color:var(--muted);font-weight:600;margin-top:3px}
+.num.done{opacity:.25;pointer-events:none}
+.pad.notesmode .num{color:#f9a8d4}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.foot p{margin:0;line-height:1.35}
+.newbtn{padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--violet),var(--magenta));box-shadow:0 6px 18px rgba(219,39,119,.35);white-space:nowrap}
+.overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,5,25,.66);backdrop-filter:blur(6px);z-index:20;padding:20px}
+.overlay.show{display:grid;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{width:min(360px,100%);background:linear-gradient(180deg,#2a1863,#1c1045);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:rise .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rise{from{transform:translateY(20px) scale(.95)}to{transform:none}}
+.modal .big{font-size:44px;line-height:1}
+.modal h2{margin:10px 0 6px;font-size:24px}
+.modal p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.45}
+.modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modal .ghost{padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
+.kv{display:flex;justify-content:center;gap:18px;margin:0 0 16px}
+.kv div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:12px;color:var(--muted)}
+.kv b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.gen{position:absolute;inset:0;display:none;place-items:center;font-weight:700;color:#e9d5ff;background:rgba(20,11,46,.6);border-radius:14px;backdrop-filter:blur(2px)}
+.gen.show{display:grid}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--teal);animation:sp 0.8s linear infinite;margin:0 auto 8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (min-width:700px){.app{padding-top:24px}h1{font-size:26px}}
+@media (max-height:640px){.num{height:40px}.act{padding:4px 2px}.act .ic{font-size:15px}.foot p{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="back" href="/games.html">← Mixfeed games</a>
+    <h1>Sudoku</h1>
+    <button class="iconbtn" id="sound" aria-label="Toggle sound" title="Sound">🔇</button>
+  </header>
+  <div class="levels" id="levels" role="tablist" aria-label="Difficulty">
+    <button data-d="easy">Easy</button><button data-d="medium">Medium</button><button data-d="hard">Hard</button><button data-d="expert">Expert</button>
+  </div>
+  <div class="stats">
+    <span class="mist">Mistakes <b id="mist">0/3</b></span>
+    <span>⏱ <b id="time">00:00</b></span>
+    <span>Best <b id="best">--:--</b></span>
+  </div>
+  <div class="boardwrap">
+    <div class="board" id="board" aria-label="Sudoku board"></div>
+    <div class="gen" id="gen"><div><div class="spin"></div>Building a fresh puzzle…</div></div>
+  </div>
+  <div class="actions">
+    <button class="act" id="undo"><span class="ic">↶</span>Undo</button>
+    <button class="act" id="erase"><span class="ic">⌫</span>Erase</button>
+    <button class="act" id="notes"><span class="ic">✎</span><span id="notesLbl">Notes off</span></button>
+    <button class="act" id="hint"><span class="ic">💡</span>Hint<span class="badge" id="hintBadge">3</span></button>
+    <button class="act" id="restart"><span class="ic">⟲</span>Reset</button>
+  </div>
+  <div class="pad" id="pad"></div>
+  <div class="foot">
+    <p><b>How to play:</b> fill every row, column and 3×3 box with 1–9. Tap a cell, then a number. Notes mode jots pencil marks.</p>
+    <button class="newbtn" id="newgame">New game</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<canvas id="fx"></canvas>
+
+<script>
+/*ENGINE_START*/
+var SDK = (function(){
+  var ROW = new Uint8Array(81), COL = new Uint8Array(81), BOX = new Uint8Array(81);
+  for (var i = 0; i < 81; i++) { ROW[i] = (i / 9) | 0; COL[i] = i % 9; BOX[i] = ((ROW[i] / 3) | 0) * 3 + ((COL[i] / 3) | 0); }
+  var POP = new Uint8Array(1024);
+  for (var m = 1; m < 1024; m++) POP[m] = POP[m >> 1] + (m & 1);
+  var LOG = {}; for (var d = 1; d <= 9; d++) LOG[1 << d] = d;
+  var LEVELS = { easy: 40, medium: 33, hard: 28, expert: 24 };
+
+  function shuffle(a, rnd) { for (var i = a.length - 1; i > 0; i--) { var j = (rnd() * (i + 1)) | 0; var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // Counts solutions up to `limit`. If `out` given, the first solution is written into it.
+  // If `rnd` given, candidate order is randomized (used for full-grid generation).
+  function solve(grid, limit, out, rnd) {
+    var g = Int8Array.from(grid), rows = new Int16Array(9), cols = new Int16Array(9), boxes = new Int16Array(9);
+    for (var i = 0; i < 81; i++) {
+      var v = g[i]; if (!v) continue;
+      var bit = 1 << v;
+      if ((rows[ROW[i]] | cols[COL[i]] | boxes[BOX[i]]) & bit) return 0;
+      rows[ROW[i]] |= bit; cols[COL[i]] |= bit; boxes[BOX[i]] |= bit;
+    }
+    var count = 0;
+    function rec() {
+      var best = -1, bestMask = 0, bestCnt = 10;
+      for (var i = 0; i < 81; i++) {
+        if (g[i]) continue;
+        var mk = ~(rows[ROW[i]] | cols[COL[i]] | boxes[BOX[i]]) & 0x3FE, c = POP[mk];
+        if (c < bestCnt) { bestCnt = c; best = i; bestMask = mk; if (c <= 1) break; }
+      }
+      if (best < 0) { count++; if (out && count === 1) for (var k = 0; k < 81; k++) out[k] = g[k]; return; }
+      if (bestCnt === 0) return;
+      var cands = [];
+      while (bestMask) { var b = bestMask & -bestMask; bestMask ^= b; cands.push(b); }
+      if (rnd) shuffle(cands, rnd);
+      var r = ROW[best], c2 = COL[best], x = BOX[best];
+      for (var j = 0; j < cands.length; j++) {
+        var bt = cands[j];
+        g[best] = LOG[bt]; rows[r] |= bt; cols[c2] |= bt; boxes[x] |= bt;
+        rec();
+        g[best] = 0; rows[r] ^= bt; cols[c2] ^= bt; boxes[x] ^= bt;
+        if (count >= limit) return;
+      }
+    }
+    rec();
+    return count;
+  }
+
+  function fullGrid(rnd) { var out = new Int8Array(81); solve(new Int8Array(81), 1, out, rnd); return out; }
+
+  // Greedy clue removal keeping a unique solution, stopping at `target` clues.
+  function carve(sol, target, rnd) {
+    var p = Int8Array.from(sol), clues = 81;
+    var order = shuffle(Array.from({ length: 81 }, function (_, i) { return i; }), rnd);
+    for (var k = 0; k < 81 && clues > target; k++) {
+      var i = order[k], s = p[i]; p[i] = 0;
+      if (solve(p, 2) !== 1) p[i] = s; else clues--;
+    }
+    return { puzzle: p, clues: clues };
+  }
+
+  // Generate a puzzle. Retries fresh grids until the target clue count is hit or the time budget runs out,
+  // then returns the sparsest one found (always unique).
+  function generate(level, opts) {
+    opts = opts || {};
+    var rnd = opts.rnd || Math.random, target = LEVELS[level] || 33;
+    var budget = opts.budget || 900, maxTries = opts.maxTries || 40;
+    var now = (typeof performance !== 'undefined' && performance.now) ? function () { return performance.now(); } : Date.now;
+    var t0 = now(), best = null, tries = 0;
+    while (tries < maxTries) {
+      tries++;
+      var sol = fullGrid(rnd), res = carve(sol, target, rnd);
+      if (!best || res.clues < best.clues) best = { puzzle: res.puzzle, solution: sol, clues: res.clues };
+      if (best.clues <= target || now() - t0 > budget) break;
+    }
+    best.tries = tries; best.level = level; best.ms = now() - t0;
+    return best;
+  }
+
+  function validGrid(g) {
+    for (var u = 0; u < 9; u++) {
+      var r = 0, c = 0, b = 0;
+      for (var k = 0; k < 9; k++) {
+        r |= 1 << g[u * 9 + k]; c |= 1 << g[k * 9 + u];
+        b |= 1 << g[(((u / 3) | 0) * 3 + ((k / 3) | 0)) * 9 + (u % 3) * 3 + (k % 3)];
+      }
+      if (r !== 0x3FE || c !== 0x3FE || b !== 0x3FE) return false;
+    }
+    return true;
+  }
+
+  return { ROW: ROW, COL: COL, BOX: BOX, LEVELS: LEVELS, solve: solve, fullGrid: fullGrid, carve: carve, generate: generate, validGrid: validGrid };
+})();
+if (typeof module !== 'undefined') module.exports = SDK;
+/*ENGINE_END*/
+</script>
+<script>
+(function(){
+  var KEY = 'mf_sudoku_state', MAXM = 3, MAXH = 3;
+  var $ = function (id) { return document.getElementById(id); };
+  var boardEl = $('board'), padEl = $('pad'), overlay = $('overlay'), modal = $('modal');
+  var cells = new Array(81), noteEls = new Array(81), padBtns = [];
+  var S = null, sel = -1, notesMode = false, history = [], timerId = null, generating = false;
+  var LABEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' };
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- build DOM ---------- */
+  for (var b = 0; b < 9; b++) {
+    var box = document.createElement('div'); box.className = 'box';
+    for (var k = 0; k < 9; k++) {
+      var r = ((b / 3) | 0) * 3 + ((k / 3) | 0), c = (b % 3) * 3 + (k % 3), i = r * 9 + c;
+      var el = document.createElement('div'); el.className = 'cell'; el.dataset.i = i;
+      var nt = document.createElement('div'); nt.className = 'notes';
+      for (var n = 1; n <= 9; n++) { var sp = document.createElement('span'); nt.appendChild(sp); }
+      el.appendChild(nt); cells[i] = el; noteEls[i] = nt; box.appendChild(el);
+    }
+    boardEl.appendChild(box);
+  }
+  boardEl.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest('.cell'); if (!t) return;
+    e.preventDefault(); select(+t.dataset.i);
+  });
+  for (var d = 1; d <= 9; d++) {
+    var nb = document.createElement('button'); nb.className = 'num'; nb.dataset.n = d;
+    nb.innerHTML = d + '<small></small>';
+    nb.addEventListener('click', (function (v) { return function () { input(v); }; })(d));
+    padEl.appendChild(nb); padBtns[d] = nb;
+  }
+
+  /* ---------- sound ---------- */
+  var muted = ls('mf_sound') !== 'on', actx = null;
+  function setSoundIcon() { $('sound').textContent = muted ? '🔇' : '🔊'; }
+  setSoundIcon();
+  $('sound').onclick = function () { muted = !muted; ls('mf_sound', muted ? 'off' : 'on'); setSoundIcon(); if (!muted) tone(660, .08); };
+  function tone(f, dur, type, vol, delay) {
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + .02);
+    } catch (e) {}
+  }
+
+  /* ---------- state ---------- */
+  function fmt(s) { s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); }
+  function save() { if (S) ls(KEY, JSON.stringify(S)); }
+  function bestKey(lv) { return 'mf_sudoku_best_' + lv; }
+
+  function newGame(level) {
+    if (generating) return;
+    generating = true; closeOverlay(); stopTimer();
+    $('gen').classList.add('show');
+    setTimeout(function () {
+      var g = SDK.generate(level, { budget: 1000 });
+      S = { level: level, puzzle: Array.from(g.puzzle).join(''), solution: Array.from(g.solution).join(''),
+            values: Array.from(g.puzzle), notes: new Array(81).fill(0), hintCells: [], mistakes: 0, continued: false,
+            hints: 0, elapsed: 0, done: false, lost: false };
+      ls('mf_sudoku_level', level);
+      history = []; sel = -1; notesMode = false;
+      $('gen').classList.remove('show'); generating = false;
+      save(); renderAll(); startTimer();
+    }, 30);
+  }
+
+  function given(i) { return S.puzzle.charCodeAt(i) !== 48; }
+  function sol(i) { return S.solution.charCodeAt(i) - 48; }
+
+  /* ---------- rendering ---------- */
+  function renderAll() {
+    var lv = S.level;
+    Array.prototype.forEach.call($('levels').children, function (b) { b.classList.toggle('on', b.dataset.d === lv); });
+    for (var i = 0; i < 81; i++) renderCell(i);
+    renderHL(); renderPad(); renderStats();
+    $('notes').classList.toggle('on', notesMode); $('notesLbl').textContent = notesMode ? 'Notes on' : 'Notes off';
+    padEl.classList.toggle('notesmode', notesMode);
+    $('hintBadge').textContent = MAXH - S.hints;
+    var bt = ls(bestKey(lv)); $('best').textContent = bt ? fmt(+bt) : '--:--';
+  }
+  function renderCell(i) {
+    var el = cells[i], v = S.values[i], nt = noteEls[i];
+    var txt = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null;
+    if (!txt) { txt = document.createTextNode(''); el.insertBefore(txt, nt); }
+    txt.nodeValue = v ? String(v) : '';
+    el.classList.toggle('given', given(i));
+    el.classList.toggle('hint', S.hintCells.indexOf(i) >= 0);
+    el.classList.toggle('wrong', !!v && !given(i) && v !== sol(i));
+    nt.style.display = v ? 'none' : '';
+    var mk = S.notes[i];
+    for (var n = 1; n <= 9; n++) nt.children[n - 1].textContent = (mk >> n) & 1 ? n : '';
+  }
+  function renderHL() {
+    var sv = sel >= 0 ? S.values[sel] : 0;
+    for (var i = 0; i < 81; i++) {
+      var el = cells[i], peer = false, same = false;
+      if (sel >= 0 && i !== sel) peer = SDK.ROW[i] === SDK.ROW[sel] || SDK.COL[i] === SDK.COL[sel] || SDK.BOX[i] === SDK.BOX[sel];
+      if (sv && i !== sel && S.values[i] === sv) same = true;
+      el.classList.toggle('sel', i === sel); el.classList.toggle('peer', peer && !same); el.classList.toggle('same', same);
+      var nt = noteEls[i];
+      for (var n = 1; n <= 9; n++) nt.children[n - 1].classList.toggle('hl', !!sv && n === sv && ((S.notes[i] >> n) & 1) === 1);
+    }
+  }
+  function renderPad() {
+    var cnt = [0,0,0,0,0,0,0,0,0,0];
+    for (var i = 0; i < 81; i++) if (S.values[i] && S.values[i] === sol(i)) cnt[S.values[i]]++;
+    for (var d = 1; d <= 9; d++) { padBtns[d].classList.toggle('done', cnt[d] >= 9); padBtns[d].lastChild.textContent = 9 - cnt[d] ? (9 - cnt[d]) + ' left' : ''; }
+  }
+  function renderStats() {
+    var m = $('mist'); m.textContent = S.continued ? S.mistakes : S.mistakes + '/' + MAXM; m.classList.toggle('hot', S.mistakes > 0);
+    $('time').textContent = fmt(S.elapsed);
+  }
+
+  /* ---------- timer ---------- */
+  var last = 0;
+  function startTimer() { stopTimer(); if (!S || S.done || S.lost) return; last = performance.now(); timerId = setInterval(tick, 250); }
+  function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
+  function tick() {
+    var now = performance.now(); S.elapsed += (now - last) / 1000; last = now; $('time').textContent = fmt(S.elapsed);
+    if (Math.floor(S.elapsed) % 5 === 0) save();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (timerId) { tick(); save(); } stopTimer(); } else if (S && !overlay.classList.contains('show')) startTimer(); });
+  window.addEventListener('pagehide', save);
+
+  /* ---------- actions ---------- */
+  function playable() { return S && !S.done && !S.lost && !generating; }
+  function select(i) { if (!S) return; sel = i; renderHL(); }
+  function snap() { history.push({ v: S.values.slice(), n: S.notes.slice() }); if (history.length > 300) history.shift(); }
+
+  function input(v) {
+    if (!playable() || sel < 0 || given(sel)) return;
+    if (S.hintCells.indexOf(sel) >= 0) return;
+    var i = sel;
+    if (notesMode) {
+      if (S.values[i]) return;
+      snap(); S.notes[i] ^= (1 << v); tone(880, .04, 'triangle', .06);
+      renderCell(i); renderHL(); save(); return;
+    }
+    if (S.values[i] === v) { snap(); S.values[i] = 0; renderCell(i); renderHL(); renderPad(); save(); return; }
+    snap();
+    S.values[i] = v; S.notes[i] = 0;
+    cells[i].classList.remove('pop'); void cells[i].offsetWidth; cells[i].classList.add('pop');
+    if (v === sol(i)) {
+      for (var j = 0; j < 81; j++) if (SDK.ROW[j] === SDK.ROW[i] || SDK.COL[j] === SDK.COL[i] || SDK.BOX[j] === SDK.BOX[i]) { if (S.notes[j] & (1 << v)) { S.notes[j] &= ~(1 << v); renderCell(j); } }
+      tone(523 + v * 30, .09, 'sine', .1);
+      checkUnits(i);
+    } else {
+      S.mistakes++; tone(140, .25, 'sawtooth', .07);
+      if (navigator.vibrate) navigator.vibrate(60);
+    }
+    renderCell(i); renderHL(); renderPad(); renderStats(); save();
+    if (checkWin()) return;
+    if (v !== sol(i) && !S.continued && S.mistakes >= MAXM) lose();
+  }
+  function checkUnits(i) {
+    var groups = [function (j) { return SDK.ROW[j] === SDK.ROW[i]; }, function (j) { return SDK.COL[j] === SDK.COL[i]; }, function (j) { return SDK.BOX[j] === SDK.BOX[i]; }];
+    groups.forEach(function (f) {
+      var ids = [], ok = true;
+      for (var j = 0; j < 81; j++) if (f(j)) { ids.push(j); if (S.values[j] !== sol(j)) ok = false; }
+      if (ok) ids.forEach(function (j, k) { setTimeout(function () { cells[j].classList.remove('flash'); void cells[j].offsetWidth; cells[j].classList.add('flash'); }, k * 30); });
+    });
+  }
+  function erase() {
+    if (!playable() || sel < 0 || given(sel) || S.hintCells.indexOf(sel) >= 0) return;
+    if (!S.values[sel] && !S.notes[sel]) return;
+    snap(); S.values[sel] = 0; S.notes[sel] = 0; renderCell(sel); renderHL(); renderPad(); save(); tone(300, .05);
+  }
+  function undo() {
+    if (!playable() || !history.length) return;
+    var h = history.pop(); S.values = h.v; S.notes = h.n;
+    for (var i = 0; i < 81; i++) renderCell(i); renderHL(); renderPad(); save(); tone(400, .05);
+  }
+  function hint() {
+    if (!playable() || S.hints >= MAXH) return;
+    var i = sel;
+    if (i < 0 || given(i) || S.values[i] === sol(i)) {
+      var empties = []; for (var j = 0; j < 81; j++) if (S.values[j] !== sol(j)) empties.push(j);
+      if (!empties.length) return; i = empties[(Math.random() * empties.length) | 0];
+    }
+    snap(); S.hints++; S.values[i] = sol(i); S.notes[i] = 0; S.hintCells.push(i);
+    for (var k = 0; k < 81; k++) if (SDK.ROW[k] === SDK.ROW[i] || SDK.COL[k] === SDK.COL[i] || SDK.BOX[k] === SDK.BOX[i]) { S.notes[k] &= ~(1 << S.values[i]); renderCell(k); }
+    sel = i; renderCell(i); renderHL(); renderPad(); $('hintBadge').textContent = MAXH - S.hints;
+    cells[i].classList.remove('pop'); void cells[i].offsetWidth; cells[i].classList.add('pop');
+    tone(988, .12, 'triangle', .08); save(); checkWin();
+  }
+  function checkWin() {
+    for (var i = 0; i < 81; i++) if (S.values[i] !== sol(i)) return false;
+    S.done = true; tick(); stopTimer(); save();
+    var bk = bestKey(S.level), prev = +ls(bk) || 0, isBest = !S.continued && (!prev || S.elapsed < prev);
+    if (isBest) ls(bk, String(Math.floor(S.elapsed)));
+    var wins = (+ls('mf_sudoku_wins') || 0) + 1; ls('mf_sudoku_wins', String(wins));
+    [523, 659, 784, 1046].forEach(function (f, k) { tone(f, .22, 'triangle', .1, k * .11); });
+    setTimeout(function () {
+      confetti();
+      showModal('🎉', isBest ? 'New best time!' : 'Solved!',
+        LABEL[S.level] + ' puzzle complete' + (S.continued ? ' (with extra chances).' : '.') + (S.hints ? ' Hints used: ' + S.hints + '.' : ''),
+        [['Time', fmt(S.elapsed)], ['Best', ls(bk) ? fmt(+ls(bk)) : '—'], ['Mistakes', S.mistakes]],
+        [['Play again', function () { newGame(S.level); }, true]]);
+      renderAll();
+    }, 500);
+    return true;
+  }
+  function lose() {
+    S.lost = true; stopTimer(); save();
+    showModal('💔', 'Out of chances', 'That was mistake number ' + MAXM + '. Keep going on this puzzle (no best time), or start fresh.',
+      null, [['Keep going', function () { S.lost = false; S.continued = true; save(); closeOverlay(); renderStats(); startTimer(); }, false],
+             ['Play again', function () { newGame(S.level); }, true]]);
+  }
+  function resetBoard() {
+    if (!playable()) return;
+    confirmBox('Reset this puzzle?', 'Clears your entries and notes. The timer keeps running.', 'Reset', function () {
+      snap(); S.values = Array.from(S.puzzle, function (ch) { return +ch; }); S.notes = new Array(81).fill(0); S.hintCells = [];
+      renderAll(); save();
+    });
+  }
+
+  /* ---------- overlay ---------- */
+  function showModal(icon, title, text, stats, buttons) {
+    stopTimer();
+    var h = '<div class="big">' + icon + '</div><h2>' + title + '</h2><p>' + text + '</p>';
+    if (stats) h += '<div class="kv">' + stats.map(function (s) { return '<div>' + s[0] + '<b>' + s[1] + '</b></div>'; }).join('') + '</div>';
+    h += '<div class="row"></div>';
+    modal.innerHTML = h;
+    var row = modal.querySelector('.row');
+    buttons.forEach(function (b) { var bt = document.createElement('button'); bt.className = b[2] ? 'newbtn' : 'ghost'; bt.textContent = b[0]; bt.onclick = b[1]; row.appendChild(bt); });
+    overlay.classList.add('show');
+  }
+  function closeOverlay() { overlay.classList.remove('show'); }
+  function confirmBox(title, text, yes, fn) {
+    showModal('🧩', title, text, null, [['Cancel', function () { closeOverlay(); startTimer(); }, false], [yes, function () { closeOverlay(); fn(); startTimer(); }, true]]);
+  }
+  function askNew(level) {
+    var started = S && !S.done && !S.lost && S.values.some(function (v, i) { return v && !given(i); });
+    if (!started) return newGame(level);
+    confirmBox('Start a new ' + LABEL[level] + ' game?', 'Your current puzzle will be discarded.', 'New game', function () { newGame(level); });
+  }
+
+  /* ---------- confetti ---------- */
+  function confetti() {
+    var cv = $('fx'), ctx = cv.getContext('2d'), W = cv.width = innerWidth * devicePixelRatio, H = cv.height = innerHeight * devicePixelRatio;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    var cols = ['#7c3aed', '#db2777', '#14b8a6', '#facc15', '#f4f1ff'], P = [];
+    for (var i = 0; i < 160; i++) P.push({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .45, vx: (Math.random() - .5) * 22 * devicePixelRatio, vy: (-Math.random() * 22 - 8) * devicePixelRatio, s: (4 + Math.random() * 6) * devicePixelRatio, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length] });
+    var t0 = performance.now();
+    (function step(t) {
+      ctx.clearRect(0, 0, W, H);
+      P.forEach(function (p) { p.vy += .6 * devicePixelRatio; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+      if (t - t0 < 3200) requestAnimationFrame(step); else ctx.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  /* ---------- wiring ---------- */
+  $('levels').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !generating) askNew(b.dataset.d); });
+  $('newgame').onclick = function () { askNew(S ? S.level : 'medium'); };
+  $('undo').onclick = undo; $('erase').onclick = erase; $('hint').onclick = hint; $('restart').onclick = resetBoard;
+  $('notes').onclick = function () { notesMode = !notesMode; renderAll(); };
+  document.addEventListener('keydown', function (e) {
+    if (overlay.classList.contains('show') || !S) return;
+    var k = e.key;
+    if (k >= '1' && k <= '9') { input(+k); e.preventDefault(); return; }
+    if (k === 'Backspace' || k === 'Delete' || k === '0') { erase(); e.preventDefault(); return; }
+    if ((k === 'z' || k === 'Z') && (e.ctrlKey || e.metaKey)) { undo(); e.preventDefault(); return; }
+    if (k === 'n' || k === 'N') { notesMode = !notesMode; renderAll(); return; }
+    if (k === 'h' || k === 'H') { hint(); return; }
+    var dr = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[k];
+    if (dr !== undefined) {
+      e.preventDefault();
+      if (sel < 0) { select(40); return; }
+      var r = SDK.ROW[sel], c = SDK.COL[sel];
+      if (k === 'ArrowUp') r = (r + 8) % 9; else if (k === 'ArrowDown') r = (r + 1) % 9; else if (k === 'ArrowLeft') c = (c + 8) % 9; else c = (c + 1) % 9;
+      select(r * 9 + c);
+    }
+  });
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+
+  /* ---------- boot ---------- */
+  var saved = null;
+  try { saved = JSON.parse(ls(KEY) || 'null'); } catch (e) { saved = null; }
+  if (saved && saved.puzzle && saved.puzzle.length === 81 && !saved.done && SDK.LEVELS[saved.level]) {
+    S = saved; S.hintCells = S.hintCells || []; renderAll();
+    if (S.lost) lose(); else startTimer();
+  } else {
+    newGame(ls('mf_sudoku_level') && SDK.LEVELS[ls('mf_sudoku_level')] ? ls('mf_sudoku_level') : 'medium');
+  }
+})();
+</script>
+</body>
+</html>
