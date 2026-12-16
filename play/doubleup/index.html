@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Doubleup — free online number puzzle | Mixfeed</title>
+<meta name="description" content="Doubleup is a free sliding number puzzle. Swipe or use the arrow keys to merge matching tiles, double them up and chase 2048. No install, plays on phone and desktop.">
+<link rel="canonical" href="https://my-internet.co/play/doubleup/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#140b2e">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2933500308486888" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;background:#140b2e linear-gradient(165deg,#140b2e 0%,#1f1147 100%) fixed;color:#f4f0ff;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 15% -5%,rgba(124,58,237,.28),transparent 70%),radial-gradient(500px 380px at 100% 105%,rgba(219,39,119,.18),transparent 70%)}
+.app{position:relative;height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+.topbar{width:100%;display:flex;justify-content:space-between;align-items:center}
+.back{color:#c4b5fd;text-decoration:none;font-size:13px;font-weight:600;padding:6px 2px;opacity:.9}
+.back:hover{color:#fff}
+.iconbtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#e9e3ff;border-radius:12px;height:34px;min-width:34px;padding:0 10px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-weight:700;transition:background .15s,transform .1s}
+.iconbtn:hover{background:rgba(255,255,255,.13)}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn:disabled{opacity:.35;cursor:default;transform:none}
+.head{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+h1{font-size:32px;line-height:1;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#a78bfa,#f472b6 55%,#facc15);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:12px;color:#a99bd6;margin-top:5px;font-weight:500}
+.scores{display:flex;gap:8px}
+.sbox{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:6px 12px 7px;min-width:72px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sbox small{display:block;font-size:10px;letter-spacing:1.2px;font-weight:800;color:#a99bd6;text-transform:uppercase}
+.sbox b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.plus{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-weight:900;font-size:16px;color:#5eead4;pointer-events:none;animation:rise .8s ease-out forwards}
+@keyframes rise{to{transform:translate(-50%,-34px);opacity:0}}
+.controls{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.controls .group{display:flex;gap:8px}
+.btn{border:0;border-radius:12px;height:38px;padding:0 16px;font:inherit;font-weight:800;font-size:14px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 6px 18px rgba(124,58,237,.4);transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+.btn:disabled{opacity:.35;cursor:default;transform:none;filter:none}
+.play{flex:1;width:100%;display:flex;align-items:flex-start;justify-content:center;min-height:0;touch-action:none}
+.boardwrap{position:relative;width:min(100%,480px,calc(100vh - 250px));width:min(100%,480px,calc(100dvh - 250px));aspect-ratio:1/1;touch-action:none}
+.board{--gap:10px;position:absolute;inset:0;border-radius:20px;padding:var(--gap);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+@media (max-width:420px){.board{--gap:8px}}
+.cells{position:absolute;inset:var(--gap);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:var(--gap)}
+.cells div{border-radius:12px;background:rgba(10,4,30,.45);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.layer{position:absolute;inset:var(--gap)}
+.tile{position:absolute;left:0;top:0;width:calc((100% - 3 * var(--gap)) / 4);height:calc((100% - 3 * var(--gap)) / 4);transition:transform 110ms cubic-bezier(.3,.7,.4,1);will-change:transform;z-index:2}
+.tile.dying{z-index:1}
+.ti{width:100%;height:100%;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;box-shadow:0 4px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25)}
+.ti.appear{animation:appear .2s cubic-bezier(.3,1.5,.6,1) both}
+.ti.pop{animation:pop .22s ease-out both}
+@keyframes appear{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(.8)}50%{transform:scale(1.16)}100%{transform:scale(1)}}
+.board.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.howto{font-size:12.5px;color:#a99bd6;text-align:center;line-height:1.4;padding:0 6px}
+.howto b{color:#e9e3ff}
+.overlay{position:absolute;inset:0;border-radius:20px;background:rgba(20,11,46,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:10;opacity:0;pointer-events:none;transition:opacity .3s;text-align:center;padding:20px}
+.overlay.show{opacity:1;pointer-events:auto}
+.overlay h2{font-size:34px;font-weight:900;letter-spacing:-1px}
+.overlay p{color:#c4b5fd;font-size:15px}
+.overlay .big{font-size:44px;font-weight:900;color:#facc15;line-height:1;text-shadow:0 0 30px rgba(250,204,21,.4)}
+.overlay .row{display:flex;gap:10px;margin-top:8px}
+.win h2{background:linear-gradient(90deg,#5eead4,#facc15);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="back" href="/games.html">← Mixfeed games</a>
+    <button class="iconbtn" id="soundBtn" aria-label="Toggle sound" title="Sound">🔇</button>
+  </div>
+  <div class="head">
+    <div>
+      <h1>Doubleup</h1>
+      <div class="tag">Merge. Double. Repeat.</div>
+    </div>
+    <div class="scores">
+      <div class="sbox" id="scoreBox"><small>Score</small><b id="score">0</b></div>
+      <div class="sbox"><small>Best</small><b id="best">0</b></div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="group">
+      <button class="btn ghost" id="undoBtn" disabled>↶ Undo</button>
+    </div>
+    <div class="group">
+      <button class="btn" id="newBtn">New game</button>
+    </div>
+  </div>
+  <div class="play" id="play">
+    <div class="boardwrap" id="boardwrap">
+      <div class="board" id="board">
+        <div class="cells" id="cells"></div>
+        <div class="layer" id="layer"></div>
+      </div>
+      <div class="overlay" id="overOverlay">
+        <h2>No moves left</h2>
+        <p>Final score</p>
+        <div class="big" id="finalScore">0</div>
+        <div class="row"><button class="btn" id="againBtn">Play again</button><button class="btn ghost" id="overUndo">↶ Undo</button></div>
+      </div>
+      <div class="overlay win" id="winOverlay">
+        <h2>You hit 2048!</h2>
+        <p>That's the big one. Want to push further?</p>
+        <div class="row"><button class="btn" id="keepBtn">Keep going</button><button class="btn ghost" id="winNew">New game</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="howto"><b>How to play:</b> swipe or use arrow keys / WASD to slide every tile. Two matching numbers merge into their double — reach <b>2048</b>.</div>
+</div>
+
+<script id="core">
+// ---- Doubleup core logic (pure, DOM-free) ----
+var SIZE = 4;
+function emptyGrid() {
+  var g = [];
+  for (var r = 0; r < SIZE; r++) { g.push([]); for (var c = 0; c < SIZE; c++) g[r].push(null); }
+  return g;
+}
+// Coordinates of line k, ordered starting at the edge the tiles slide toward.
+function lineCoords(dir, k) {
+  var a = [];
+  for (var i = 0; i < SIZE; i++) {
+    if (dir === 'left') a.push([k, i]);
+    else if (dir === 'right') a.push([k, SIZE - 1 - i]);
+    else if (dir === 'up') a.push([i, k]);
+    else a.push([SIZE - 1 - i, k]);
+  }
+  return a;
+}
+// Compress + merge one line (index 0 = leading edge). Each tile merges at most once.
+function processLine(line) {
+  var t = line.filter(Boolean), out = [], gain = 0;
+  for (var i = 0; i < t.length; i++) {
+    if (i + 1 < t.length && t[i].v === t[i + 1].v) {
+      out.push({ v: t[i].v * 2, from: [t[i], t[i + 1]] });
+      gain += t[i].v * 2;
+      i++;
+    } else out.push({ v: t[i].v, from: [t[i]] });
+  }
+  return { out: out, gain: gain };
+}
+// Returns new grid (input untouched), whether anything moved, points gained,
+// tiles that slide into a merge and vanish, and freshly merged tiles.
+function moveGrid(grid, dir, newId) {
+  var ng = emptyGrid(), moved = false, gain = 0, dying = [], merged = [], maxMerged = 0;
+  for (var k = 0; k < SIZE; k++) {
+    var coords = lineCoords(dir, k);
+    var line = coords.map(function (p) { return grid[p[0]][p[1]]; });
+    var res = processLine(line);
+    gain += res.gain;
+    res.out.forEach(function (o, i) {
+      var r = coords[i][0], c = coords[i][1];
+      if (o.from.length === 1) {
+        var t = o.from[0];
+        if (t.r !== r || t.c !== c) moved = true;
+        ng[r][c] = { id: t.id, v: t.v, r: r, c: c };
+      } else {
+        moved = true;
+        o.from.forEach(function (t) { dying.push({ id: t.id, r: r, c: c }); });
+        var nt = { id: newId(), v: o.v, r: r, c: c };
+        ng[r][c] = nt;
+        merged.push(nt);
+        if (o.v > maxMerged) maxMerged = o.v;
+      }
+    });
+  }
+  return { grid: ng, moved: moved, gain: gain, dying: dying, merged: merged, maxMerged: maxMerged };
+}
+function emptyCells(grid) {
+  var e = [];
+  for (var r = 0; r < SIZE; r++) for (var c = 0; c < SIZE; c++) if (!grid[r][c]) e.push([r, c]);
+  return e;
+}
+// Mutates grid: places a 2 (90%) or 4 (10%) in a random empty cell.
+function spawnTile(grid, newId, rng) {
+  rng = rng || Math.random;
+  var e = emptyCells(grid);
+  if (!e.length) return null;
+  var p = e[Math.floor(rng() * e.length)];
+  var t = { id: newId(), v: rng() < 0.9 ? 2 : 4, r: p[0], c: p[1] };
+  grid[p[0]][p[1]] = t;
+  return t;
+}
+function canMove(grid) {
+  for (var r = 0; r < SIZE; r++) for (var c = 0; c < SIZE; c++) {
+    var t = grid[r][c];
+    if (!t) return true;
+    if (c + 1 < SIZE && grid[r][c + 1] && grid[r][c + 1].v === t.v) return true;
+    if (r + 1 < SIZE && grid[r + 1][c] && grid[r + 1][c].v === t.v) return true;
+  }
+  return false;
+}
+function gridValues(grid) { return grid.map(function (row) { return row.map(function (t) { return t ? t.v : 0; }); }); }
+function gridFromValues(vals, newId) {
+  var g = emptyGrid();
+  for (var r = 0; r < SIZE; r++) for (var c = 0; c < SIZE; c++) if (vals[r][c]) g[r][c] = { id: newId(), v: vals[r][c], r: r, c: c };
+  return g;
+}
+if (typeof module !== 'undefined') module.exports = { SIZE: SIZE, emptyGrid: emptyGrid, processLine: processLine, moveGrid: moveGrid, spawnTile: spawnTile, canMove: canMove, emptyCells: emptyCells, gridValues: gridValues, gridFromValues: gridFromValues };
+</script>
+
+<script>
+(function () {
+  var KEY_BEST = 'mf_doubleup_best', KEY_STATE = 'mf_doubleup_state', KEY_SOUND = 'mf_sound';
+  var $ = function (id) { return document.getElementById(id); };
+  var layer = $('layer'), board = $('board'), cellsEl = $('cells');
+  var scoreEl = $('score'), bestEl = $('best'), scoreBox = $('scoreBox');
+  var undoBtn = $('undoBtn'), overOverlay = $('overOverlay'), winOverlay = $('winOverlay');
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  var idc = 1; function newId() { return idc++; }
+  var grid, score = 0, best = +(ls(KEY_BEST) || 0), won = false, over = false, undo = null;
+  var els = new Map();
+  var pending = [], pendingTimer = 0;
+
+  for (var i = 0; i < 16; i++) cellsEl.appendChild(document.createElement('div'));
+
+  // ---------- sound ----------
+  var soundOn = ls(KEY_SOUND) === '1', actx = null;
+  var soundBtn = $('soundBtn');
+  function paintSound() { soundBtn.textContent = soundOn ? '🔊' : '🔇'; }
+  paintSound();
+  soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn; ls(KEY_SOUND, soundOn ? '1' : '0'); paintSound();
+    if (soundOn) beep(660, 0.08, 'sine', 0.06);
+  });
+  function beep(freq, dur, type, vol) {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+
+  // ---------- tile look ----------
+  var PALETTE = {
+    2:    ['#2d1b64', '#e9e3ff'],
+    4:    ['#3f2391', '#f1ecff'],
+    8:    ['#7c3aed', '#fff'],
+    16:   ['#9d34e0', '#fff'],
+    32:   ['#c026d3', '#fff'],
+    64:   ['#db2777', '#fff'],
+    128:  ['#0f9f91', '#fff'],
+    256:  ['#14b8a6', '#04211e'],
+    512:  ['#2dd4bf', '#04211e'],
+    1024: ['#f59e0b', '#2a1500'],
+    2048: ['#facc15', '#2a1a00']
+  };
+  function styleTile(inner, v) {
+    var p = PALETTE[v];
+    if (p) {
+      inner.style.background = 'linear-gradient(160deg,' + p[0] + ',' + shade(p[0]) + ')';
+      inner.style.color = p[1];
+    } else {
+      inner.style.background = 'linear-gradient(135deg,#db2777,#7c3aed 50%,#facc15)';
+      inner.style.color = '#fff';
+    }
+    var glow = v >= 128 ? '0 0 ' + Math.min(30, 8 + Math.log2(v) * 1.6) + 'px ' + (p ? p[0] : '#db2777') + '99,' : '';
+    inner.style.boxShadow = glow + '0 4px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25)';
+    var digits = String(v).length;
+    inner.style.fontSize = 'calc(var(--ts) * ' + [0, .5, .48, .4, .32, .26, .22][Math.min(digits, 6)] + ')';
+    inner.textContent = v;
+  }
+  function shade(hex) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) * 0.78, g = ((n >> 8) & 255) * 0.78, b = (n & 255) * 0.78;
+    return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
+  }
+  function sizeVars() {
+    var w = layer.clientWidth, gap = parseFloat(getComputedStyle(board).getPropertyValue('--gap')) || 10;
+    board.style.setProperty('--ts', ((w - 3 * gap) / 4) + 'px');
+  }
+  window.addEventListener('resize', sizeVars);
+
+  function place(el, r, c) {
+    el.style.transform = 'translate(calc(' + c + ' * (100% + var(--gap))), calc(' + r + ' * (100% + var(--gap))))';
+  }
+  function makeTile(t, anim) {
+    var el = document.createElement('div'); el.className = 'tile';
+    var inner = document.createElement('div'); inner.className = 'ti' + (anim ? ' ' + anim : '');
+    styleTile(inner, t.v);
+    el.appendChild(inner); place(el, t.r, t.c);
+    layer.appendChild(el); els.set(t.id, el);
+  }
+  function fullRender() {
+    layer.innerHTML = ''; els.clear();
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) if (grid[r][c]) makeTile(grid[r][c], '');
+  }
+  function flush() {
+    clearTimeout(pendingTimer);
+    var p = pending; pending = [];
+    p.forEach(function (f) { f(); });
+  }
+
+  // ---------- score ----------
+  function paintScore(gain) {
+    scoreEl.textContent = score;
+    if (score > best) { best = score; ls(KEY_BEST, String(best)); }
+    bestEl.textContent = best;
+    if (gain) {
+      var s = document.createElement('span'); s.className = 'plus'; s.textContent = '+' + gain;
+      scoreBox.appendChild(s); setTimeout(function () { s.remove(); }, 800);
+    }
+  }
+  function save() {
+    ls(KEY_STATE, JSON.stringify({ g: gridValues(grid), s: score, w: won }));
+  }
+
+  // ---------- game flow ----------
+  function newGame() {
+    flush();
+    grid = emptyGrid(); score = 0; won = false; over = false; undo = null;
+    spawnTile(grid, newId); spawnTile(grid, newId);
+    hideOverlays(); fullRender();
+    layer.querySelectorAll('.ti').forEach(function (n) { n.classList.add('appear'); });
+    paintScore(0); undoBtn.disabled = true; save();
+  }
+  function hideOverlays() { overOverlay.classList.remove('show'); winOverlay.classList.remove('show'); }
+
+  function doMove(dir) {
+    if (over || winOverlay.classList.contains('show')) return;
+    flush();
+    var res = moveGrid(grid, dir, newId);
+    if (!res.moved) {
+      board.classList.remove('shake'); void board.offsetWidth; board.classList.add('shake');
+      return;
+    }
+    undo = { grid: grid, score: score, won: won };
+    undoBtn.disabled = false;
+
+    // slide survivors
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+      var t = res.grid[r][c];
+      if (t && els.has(t.id)) place(els.get(t.id), r, c);
+    }
+    // slide merging tiles into their target, then drop them
+    res.dying.forEach(function (d) {
+      var el = els.get(d.id);
+      if (!el) return;
+      el.classList.add('dying'); place(el, d.r, d.c); els.delete(d.id);
+      pending.push(function () { el.remove(); });
+    });
+    grid = res.grid;
+    score += res.gain;
+    var spawned = spawnTile(grid, newId);
+    pending.push(function () {
+      res.merged.forEach(function (t) { makeTile(t, 'pop'); });
+      if (spawned) makeTile(spawned, 'appear');
+    });
+    pendingTimer = setTimeout(flush, 115);
+
+    paintScore(res.gain);
+    if (res.merged.length) beep(220 * Math.pow(2, Math.log2(res.maxMerged) / 4), 0.12, 'triangle', 0.07);
+    else beep(320, 0.04, 'sine', 0.025);
+
+    if (res.maxMerged >= 2048 && !won) {
+      won = true;
+      setTimeout(function () { winOverlay.classList.add('show'); beep(784, .15, 'triangle', .08); setTimeout(function () { beep(1046, .25, 'triangle', .08); }, 140); }, 300);
+    }
+    if (!canMove(grid)) {
+      over = true;
+      setTimeout(function () {
+        $('finalScore').textContent = score;
+        overOverlay.classList.add('show');
+        beep(330, .18, 'sawtooth', .04); setTimeout(function () { beep(220, .3, 'sawtooth', .04); }, 160);
+      }, 450);
+    }
+    save();
+  }
+
+  function doUndo() {
+    if (!undo) return;
+    flush();
+    grid = undo.grid; score = undo.score; won = undo.won; undo = null; over = false;
+    hideOverlays(); fullRender(); paintScore(0); undoBtn.disabled = true; save();
+    beep(500, .06, 'sine', .04);
+  }
+
+  undoBtn.addEventListener('click', doUndo);
+  $('overUndo').addEventListener('click', doUndo);
+  $('newBtn').addEventListener('click', newGame);
+  $('againBtn').addEventListener('click', newGame);
+  $('winNew').addEventListener('click', newGame);
+  $('keepBtn').addEventListener('click', function () { winOverlay.classList.remove('show'); });
+
+  // ---------- input ----------
+  var KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down', A: 'left', D: 'right', W: 'up', S: 'down' };
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var dir = KEYS[e.key];
+    if (dir) { e.preventDefault(); doMove(dir); }
+    else if ((e.key === 'z' || e.key === 'u') && !e.repeat) doUndo();
+  });
+  var play = $('play'), sx = 0, sy = 0, tracking = false;
+  play.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    tracking = true; sx = e.clientX; sy = e.clientY;
+  });
+  function endSwipe(e) {
+    if (!tracking) return;
+    tracking = false;
+    var dx = e.clientX - sx, dy = e.clientY - sy, ax = Math.abs(dx), ay = Math.abs(dy);
+    if (Math.max(ax, ay) < 22) return;
+    doMove(ax > ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  }
+  play.addEventListener('pointerup', endSwipe);
+  play.addEventListener('pointercancel', function () { tracking = false; });
+  // No scrolling / pull-to-refresh while playing.
+  document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+  // ---------- boot ----------
+  sizeVars();
+  bestEl.textContent = best;
+  var saved = null;
+  try { saved = JSON.parse(ls(KEY_STATE) || 'null'); } catch (e) {}
+  if (saved && Array.isArray(saved.g) && saved.g.length === 4) {
+    grid = gridFromValues(saved.g, newId); score = saved.s | 0; won = !!saved.w;
+    if (!emptyCells(grid).length && !canMove(grid) || emptyCells(grid).length === 16) newGame();
+    else { fullRender(); paintScore(0); }
+  } else newGame();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeVars);
+})();
+</script>
+</body>
+</html>
